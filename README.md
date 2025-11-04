@@ -34,13 +34,75 @@ vapor-starter/
         └── AppTests.swift     # Unit tests
 ```
 
+## ⚠️ Catatan Penting tentang Replit
+
+Karena keterbatasan Swift Package Manager (SwiftPM) di environment NixOS Replit, project Vapor **tidak dapat dijalankan langsung di Replit**. Ini adalah masalah teknis dengan toolchain Swift di Nix environment yang menyebabkan build error.
+
+**Namun**, semua source code sudah lengkap dan siap untuk dijalankan di environment lain!
+
 ## Cara Menjalankan
 
-Project ini akan otomatis berjalan di Replit. Server akan start di `http://0.0.0.0:5000`
+### Option 1: Menggunakan Docker (Recommended) 🐳
 
-Atau untuk menjalankan manual:
+Ini adalah cara termudah untuk menjalankan project ini:
 
 ```bash
+# Build Docker image
+docker build -t vapor-starter .
+
+# Jalankan container
+docker run -p 5000:5000 vapor-starter
+```
+
+Server akan berjalan di `http://localhost:5000`
+
+### Option 2: Menggunakan Swift di Komputer Lokal 💻
+
+Requirements: Swift 5.8+ harus terinstall di komputer Anda.
+
+**Install Swift:**
+- macOS: `brew install swift` atau download dari [Swift.org](https://swift.org/download/)
+- Ubuntu/Linux: Ikuti instruksi di [Swift.org untuk Linux](https://swift.org/download/#linux)
+
+**Jalankan project:**
+
+```bash
+# Clone/download project ini ke komputer lokal
+# Lalu di terminal:
+
+# Build project
+swift build
+
+# Jalankan server
+swift run
+```
+
+Server akan berjalan di `http://localhost:5000` atau `http://127.0.0.1:5000`
+
+### Option 3: VS Code Dev Containers 📦
+
+Jika Anda menggunakan VS Code dengan Docker, project ini **sudah include** konfigurasi Dev Container!
+
+1. Install extension "Dev Containers" di VS Code
+2. Buka folder project di VS Code
+3. VS Code akan mendeteksi `.devcontainer/devcontainer.json` dan menanyakan apakah Anda ingin reopen in container
+4. Klik "Reopen in Container" (atau tekan `F1` → "Dev Containers: Reopen in Container")
+5. Tunggu container di-build (hanya sekali, pertama kali)
+6. Jalankan `swift run` di terminal VS Code
+
+Container akan otomatis:
+- Install Swift 5.10
+- Forward port 5000 ke host Anda
+- Install Swift Language Server extension
+- Build dependencies
+
+### Option 4: GitHub Codespaces ☁️
+
+Upload project ke GitHub repository Anda, lalu:
+1. Klik "Code" → "Codespaces" → "Create codespace"
+2. Di terminal Codespace, jalankan:
+```bash
+swift build
 swift run
 ```
 
@@ -203,9 +265,24 @@ Setelah memahami starter project ini, Anda bisa:
 - [Swift Language Guide](https://docs.swift.org/swift-book/)
 - [Vapor Discord Community](https://discord.gg/vapor)
 
-## Catatan
+## Catatan Penting
 
-Project ini menggunakan in-memory storage, jadi semua data akan hilang ketika aplikasi di-restart. Untuk production, gunakan database seperti PostgreSQL atau MySQL dengan Fluent ORM.
+### In-Memory Storage
+Project ini menggunakan **in-memory storage** untuk kesederhanaan pembelajaran. Perhatikan bahwa:
+- ⚠️ Semua data akan **hilang** ketika aplikasi di-restart
+- ⚠️ **Tidak thread-safe** - untuk production perlu proper synchronization atau database
+- ✅ Cocok untuk belajar dan development
+- ✅ Untuk production, gunakan database seperti PostgreSQL, MySQL, atau SQLite dengan **Fluent ORM**
+
+### Production Considerations
+Untuk membawa project ini ke production:
+1. Tambahkan Fluent ORM dan database driver (PostgreSQL/MySQL/SQLite)
+2. Implementasi migrations untuk schema management
+3. Tambahkan validation pada input data
+4. Implementasi proper error handling dan logging
+5. Setup authentication & authorization
+6. Tambahkan rate limiting dan security middleware
+7. Implementasi comprehensive testing (unit + integration tests)
 
 ---
 

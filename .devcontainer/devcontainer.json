@@ -1,0 +1,16 @@
+{
+  "name": "Vapor Swift Development",
+  "image": "swift:5.10",
+  "forwardPorts": [5000],
+  "postCreateCommand": "swift build",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "sswg.swift-lang"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

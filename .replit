@@ -1,3 +1,30 @@
 modules = ["swift-5.8"]
 [agent]
 expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["swiftpm", "docker"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "vapor-info"
+
+[[workflows.workflow]]
+name = "vapor-info"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash run.sh"
+
+[workflows.workflow.metadata]
+outputType = "console"

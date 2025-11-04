@@ -5,10 +5,12 @@ Starter project untuk belajar Swift backend menggunakan Vapor framework. Mengimp
 
 ## Current State
 - Project struktur telah dibuat dengan MVC pattern
-- Swift 5.8 terinstall
+- Swift 5.8 terinstall (tapi tidak dapat build di Nix environment)
 - Vapor 4.89.0 sebagai dependency
 - REST API dengan endpoints lengkap untuk Todo management
 - In-memory data storage
+- Dockerfile tersedia untuk deployment
+- **LIMITASI**: SwiftPM tidak kompatibel dengan NixOS di Replit - project harus dijalankan di environment lain (Docker, local machine, VS Code Dev Containers, atau GitHub Codespaces)
 
 ## Project Architecture
 - **Framework**: Vapor 4.x
